@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Analyst workspace</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body>
+<header><div class="shell mast"><a href="../">Analytics dashboard</a><a href="../api/export" download>Export workspace JSON</a></div></header>
+<main class="shell">
+<div class="intro"><div><p class="eyebrow">ANALYST WORKSPACE</p><h1 id="title">Workspace</h1></div><label>Analyst name<input id="actor" placeholder="Your name" maxlength="80" autocomplete="name"></label></div>
+<p id="notice" role="status" aria-live="polite"></p>
+<div class="grid">
+<section><h2>Import data</h2><form id="import">
+<label><span id="format-label">CSV format</span><select aria-labelledby="format-label" name="format" required></select></label>
+<p id="format-help" class="muted"></p><label>CSV file<input name="file" type="file" accept=".csv,text/csv" required></label>
+<label>Dataset label<input name="title" maxlength="120" placeholder="Defaults to filename"></label>
+<label>Source or URL<input name="source" maxlength="300" placeholder="Data provider or source system"></label>
+<div class="row" id="history-range" hidden><label>Start date (optional)<input type="date" name="start"></label><label>End date (optional)<input type="date" name="end"></label></div>
+<label><span id="revision-label">Revision of</span><select aria-labelledby="revision-label" name="replaces"></select></label>
+<button>Validate and import</button>
+</form>
+</section>
+<section><h2>Datasets</h2><div id="datasets"></div>
+<h3>Workspace settings</h3><form id="settings"><label>Project name<input name="title" required maxlength="100"></label>
+<label id="sla-label" hidden>Settlement SLA hours<input name="sla_hours" type="number" min="1" max="168" value="24"></label><button>Save settings</button></form></section>
+</div>
+<div class="grid">
+<section><h2 id="ticket-title">New ticket</h2>
+<form id="ticket"><label>Title<input name="title" required maxlength="140"></label>
+<label>Description<textarea name="description" rows="3" maxlength="3000"></textarea></label>
+<div class="row"><label><span id="status-label">Status</span><select aria-labelledby="status-label" name="status"><option>Open</option><option>In progress</option><option>Resolved</option><option>Closed</option></select></label>
+<label><span id="priority-label">Priority</span><select aria-labelledby="priority-label" name="priority"><option>Low</option><option selected>Normal</option><option>High</option><option>Urgent</option></select></label></div>
+<label>Owner<input name="owner" maxlength="80"></label><label><span id="dataset-label">Related dataset</span><select aria-labelledby="dataset-label" name="dataset_id"></select></label>
+<label>Audit note<textarea name="note" rows="2" maxlength="2000"></textarea></label>
+<div class="actions"><button id="save-ticket">Create ticket</button><button type="button" class="secondary" id="cancel" hidden>Cancel edit</button></div></form></section>
+<section><h2>Tickets</h2><div id="tickets"></div></section>
+</div>
+<section class="audit"><div class="section-head"><h2>Audit trail</h2><a href="../api/export" download>Download file</a></div><p class="muted">Changes include the actor, timestamp, and before and after values when applicable.</p><div id="audit"></div></section>
+</main></body></html>

@@ -4,7 +4,7 @@
 
 Run `python3 analysis/build.py` from the repository root with Python 3.10+ and system timezone data. No third-party Python packages are needed. The run writes three local CSV feeds to `work/raw/`, loads them into temporary SQLite staging, applies the SQL quality rules and reconciles the results before replacing the dashboard data and metrics export. The dashboard serves aggregates only. The temporary SQLite database is removed at the end of the run.
 
-For a quick run without changing the published dataset, use `python3 analysis/build.py --rows 10000 --work-dir work/smoke --output work/smoke/report`. To inspect the checked-in full dashboard locally, open `docs/index.html` in a browser.
+For a quick run without changing the published dataset, use `python3 analysis/build.py --rows 10000 --work-dir work/smoke --output work/smoke/report`. To inspect the checked-in full dashboard locally, open `docs/simulation.html` in a browser.
 
 ## Proposed operations workflow
 

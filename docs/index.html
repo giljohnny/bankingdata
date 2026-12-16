@@ -1,109 +1,29 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172623">
-  <meta name="description" content="An interactive data analyst portfolio case study on settlement performance and data quality across three simulated banking markets.">
-  <title>Cross-border payments | Banking data portfolio</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="data.js"></script>
-  <script defer src="dashboard.js"></script>
-</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#172623"><title>Banking Payments | Corridor analytics</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="observed.css"><script defer src="observed-data.js"></script><script defer src="observed.js"></script></head>
 <body>
-  <header class="site-header">
-    <div class="shell header">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">▥</span> Banking Data Portfolio</a>
-      <nav aria-label="Page links">
-        <a href="#dashboard">Dashboard</a>
-        <a href="#case-study">Case study</a>
-        <a href="https://github.com/giljohnny/bankingdata">GitHub</a>
-      </nav>
-    </div>
-  </header>
-  <main id="top">
-    <section class="intro">
-      <div class="shell intro-inner">
-        <div>
-          <p class="eyebrow"><span></span> DATA ANALYST PORTFOLIO</p>
-          <h1>Cross-border<br>payments</h1>
-          <p class="lede">A banking operations case study on settlement performance and data quality across the UK, Germany and Singapore.</p>
-        </div>
-        <aside class="brief">
-          <p class="eyebrow">THE BUSINESS QUESTION</p>
-          <p>Which market needs an operations review, and how much of the incoming data is fit for reporting?</p>
-          <div class="scope"><span>Jul–Dec 2025</span><span>Synthetic records</span></div>
-        </aside>
-      </div>
-    </section>
+<header class="site-header"><div class="shell header">
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">▥</span><span id="brand">Banking Payments</span></a>
+  <nav aria-label="Page links"><a href="#dashboard">Dashboard</a><a href="workbench/index.html">Analyst workspace</a><a href="simulation.html">Training simulation</a></nav>
+</div></header>
+<main id="top">
+<section class="intro"><div class="shell intro-inner"><div><p class="eyebrow">PAYMENTS ANALYTICS</p><h1>Payment<br>corridors</h1>
+<p class="lede" id="hero-text">Analyse observed credit transfers between reporting and counterparty countries.</p></div>
+<aside class="brief"><p class="eyebrow">ACTIVE DATASET</p><p id="dataset"></p><div class="scope" id="scope"></div></aside></div></section>
 
-    <section class="shell dashboard" id="dashboard" aria-labelledby="dashboard-title">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">OPERATIONS DASHBOARD</p>
-          <h2 id="dashboard-title">Payments overview</h2>
-        </div>
-        <div class="filters">
-          <label for="market">Market<select id="market"><option value="all">All markets</option></select></label>
-          <label for="period">Intake month (UTC)<select id="period"><option value="all">All months</option></select></label>
-          <button type="button" class="reset" id="reset">Reset</button>
-        </div>
-      </div>
-      <noscript><p>Enable JavaScript to explore the filters or download the <a href="monthly-metrics.csv">monthly metrics CSV</a>.</p></noscript>
-      <p class="sr-only" id="filter-status" role="status"></p>
-      <div class="kpis">
-        <article class="card kpi"><h3>Rows received</h3><strong id="received">—</strong><p>Physical source rows</p></article>
-        <article class="card kpi"><h3>Accepted payments</h3><strong id="accepted">—</strong><p id="accepted-share">Passed data quality checks</p></article>
-        <article class="card kpi alert"><h3>Quarantined rows</h3><strong id="quarantined">—</strong><p id="quarantine-share">Excluded from settlement KPIs</p></article>
-        <article class="card kpi"><h3>Settled within 24h</h3><strong id="sla">—</strong><p id="sla-base">Among accepted, settled payments</p></article>
-      </div>
-
-      <div class="panels">
-        <article class="card panel">
-          <div class="panel-head">
-            <div><h3>Settlement performance</h3><p id="chart-subtitle">On-time rate by intake month</p></div>
-            <span class="target"><i></i>95% target</span>
-          </div>
-          <div id="chart" class="bars"></div>
-        </article>
-        <article class="card panel">
-          <div class="panel-head">
-            <div><h3>Quarantine reasons</h3><p>One reason per quarantined row</p></div>
-          </div>
-          <div id="reasons" class="reasons"></div>
-        </article>
-      </div>
-
-      <article class="card panel breakdown">
-        <div class="panel-head">
-          <div><h3>Market breakdown</h3><p>The SLA rate uses accepted, settled payments as its denominator.</p></div>
-          <a class="outline" href="monthly-metrics.csv" download>Download full CSV</a>
-        </div>
-        <div class="scroll-table" tabindex="0" role="region" aria-label="Market breakdown table">
-          <table>
-            <thead><tr><th scope="col">Market</th><th scope="col">Rows received</th><th scope="col">Accepted</th><th scope="col">Quarantined</th><th scope="col">SLA met</th></tr></thead>
-            <tbody id="market-table"></tbody>
-          </table>
-        </div>
-      </article>
-    </section>
-
-    <section id="case-study" class="case">
-      <div class="shell case-grid">
-        <div>
-          <p class="eyebrow">CASE STUDY</p>
-          <h2>From source feeds to an operations decision</h2>
-          <p id="finding"></p>
-          <button type="button" class="outline" id="investigate">View Singapore in November</button>
-        </div>
-        <div class="case-links">
-          <a href="https://github.com/giljohnny/bankingdata/blob/main/REQUIREMENTS.md"><strong>Business requirements</strong><span>Stakeholders, KPI definitions and acceptance criteria</span></a>
-          <a href="https://github.com/giljohnny/bankingdata/blob/main/DATA_MAPPING.md"><strong>Source-to-target mapping</strong><span>Three formats, a common schema and quality rules</span></a>
-          <a href="https://github.com/giljohnny/bankingdata/blob/main/IMPLEMENTATION.md"><strong>Implementation and handover</strong><span>Reconciliation, incident triage and rollout</span></a>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="shell footer"><span>Banking Data Portfolio</span><span>All transaction records are synthetic.</span></footer>
-</body>
-</html>
+<section id="dashboard" class="shell dashboard" aria-labelledby="dashboard-title">
+<div class="section-head"><div><p class="eyebrow">OPERATIONS DASHBOARD</p><h2 id="dashboard-title">Payments overview</h2></div>
+<div class="filters"><label>Corridor <select id="corridor"></select></label><label>Period <select id="period"></select></label><label id="currency-label" hidden>Currency <select id="currency"></select></label></div></div>
+<p class="sr-only" id="filter-status" role="status"></p>
+<div class="kpis">
+<article class="card kpi"><h3 id="count-label">Transfers</h3><strong id="volume">—</strong><p id="volume-note"></p></article>
+<article class="card kpi"><h3>Instructed or reported value</h3><strong id="value">—</strong><p id="value-note"></p></article>
+<article class="card kpi"><h3 id="third-label">Average transfer value</h3><strong id="third">—</strong><p id="third-note"></p></article>
+<article class="card kpi"><h3>Excluded source rows</h3><strong id="excluded">—</strong><p id="quality"></p></article>
+</div>
+<article class="card panel trend"><div class="panel-head"><div><h3>Volume trend</h3><p>All reported periods for the selected corridor</p></div></div><div class="bars" id="bars"></div></article>
+<article class="card panel breakdown"><div class="panel-head"><div><h3>Corridor breakdown</h3><p id="definition"></p></div><a class="outline" id="source" href="https://data.ecb.europa.eu/data/datasets/PAY">Data source</a></div>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Corridor breakdown"><table><thead><tr><th scope="col">Corridor</th><th scope="col">Period</th><th scope="col">Count</th><th scope="col">Value</th><th scope="col" id="table-end">Average value</th></tr></thead><tbody id="rows"></tbody></table></div></article>
+</section>
+</main>
+<footer class="shell footer"><span>Banking Payments</span><span>ECB data attribution and mappings in the project documentation.</span></footer>
+</body></html>

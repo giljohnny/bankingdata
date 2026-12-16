@@ -1,35 +1,23 @@
-# Cross-border payments | Data analyst portfolio
+# Banking Payments | Corridor analytics and analyst workspace
 
-A fictional banking operations team receives payment files from the UK, Germany and Singapore. This project turns three regional formats into a reconciled dashboard and shows how to follow a settlement issue from the KPI to the affected feed.
+Analyse observed cross-border credit transfers from the **European Central Bank**. The baseline dataset contains quarterly sent credit-transfer counts and values for six corridors between Germany, France and the Netherlands for 2022–2025. The local analyst workspace supports CSV import, dataset revisions, case tickets, and a file-backed audit trail.
 
-**1,000,000** source rows · **986,086** accepted payments · **13,914** quarantined rows · **95.9%** of accepted, settled payments completed within 24 hours
+## Open the project
 
-## Explore the case
+Run `python3 run.py` with Python 3.10+ and visit `http://127.0.0.1:3101`. No Python packages are needed for the observed-data workflow.
 
-To explore the interactive dashboard, [download the ZIP](https://github.com/giljohnny/bankingdata/archive/refs/heads/main.zip), extract it and open `docs/index.html` in a browser. The [monthly metrics CSV](docs/monthly-metrics.csv) is ready to inspect in a spreadsheet.
+- **Dashboard** shows corridor and time filters, volumes, values, and average transfer value.
+- **Analyst workspace** accepts ECB CSV reports or payment-event CSVs. A successful import becomes active. Choose an earlier dataset to switch back.
+- **Tickets** record title, description, owner, priority, status, linked dataset and audit notes.
+- **Export workspace JSON** downloads the state as written to `work/workspace.json`. The workspace stores the original imported CSV, reporting results, settings, tickets and the audit log. Use `--state` to choose another file. Stop the service before restoring a backup.
 
-Use **View Singapore in November** in the dashboard to open the incident. Singapore’s on-time rate fell from **96.5% in October to 81.5% in November**, below the 95% target. The November Singapore file also contained **1,692 duplicate IDs**, up from **176** in October. This would warrant separate investigations into delayed settlement and possible file replay. The synthetic incident does not establish a causal link between the two measures.
+Open `docs/index.html` for the static ECB dashboard. Imports and ticket edits use the local server. An independent one-million-row training exercise is available in [`docs/simulation.html`](docs/simulation.html), with its original [case-study documentation](SIMULATION.md).
 
-![Dashboard preview with settlement trends, quarantine reasons and a market breakdown](docs/dashboard-preview.png)
+## Data and mapping
 
-## Portfolio evidence
+- [Observed data contracts and sample provenance](OBSERVED_DATA.md)
+- [Training exercise requirements](REQUIREMENTS.md)
+- [Training exercise data mapping](DATA_MAPPING.md)
+- [Training exercise implementation and handover](IMPLEMENTATION.md)
 
-| Area | Work sample |
-| --- | --- |
-| Business and data requirements | [Stakeholder decisions, KPI definitions and acceptance criteria](REQUIREMENTS.md) |
-| Large datasets and data quality | [Python generator and normalization](analysis/feeds.py), [SQLite quality rules](analysis/quality.sql), [reporting query](analysis/metrics.sql) |
-| Requirements and data mappings | [Source-to-target mapping for three regional feeds](DATA_MAPPING.md) |
-| Process optimisation and implementation | [Exception routing, shadow run, sign-off and rollback plan](IMPLEMENTATION.md) |
-| International banking context | Regional status codes, local timestamps normalised to UTC, source currencies retained and cross-market metrics based on counts and rates. |
-
-## Reproduce the results
-
-Use Python 3.10+ and system timezone data. The build uses the Python standard library and SQLite.
-
-```bash
-python3 analysis/build.py
-```
-
-Open `docs/index.html` in a browser. A run regenerates the source CSVs under ignored `work/raw/` and refreshes the dashboard aggregates and CSV in `docs/`. To run a smaller batch without overwriting the full demo, see the [implementation guide](IMPLEMENTATION.md).
-
-The engagement, payment records and incident are synthetic portfolio material.
+The audit trail records actions taken through the app with an analyst label entered by the operator. Run this as a single-user workspace and keep the JSON file private when importing non-public data.

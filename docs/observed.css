@@ -1,0 +1,3 @@
+.trend{margin-block:13px}.trend .bars{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.trend .bar-row{grid-template-columns:minmax(47px,73px) minmax(0,1fr) 63px}.kpi strong{font-size:clamp(1.38rem,3.2vw,2.4rem);overflow-wrap:anywhere}.kpi h3{line-height:1.35}.breakdown td,.breakdown th{white-space:nowrap}#scope span{display:inline-block}@media(max-width:680px){.trend .bars{grid-template-columns:1fr}}
+
+[hidden]{display:none!important}
