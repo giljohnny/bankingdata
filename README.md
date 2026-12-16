@@ -6,9 +6,11 @@ A fictional banking operations team receives payment files from the UK, Germany 
 
 ## Explore the case
 
-The interactive dashboard is in [`docs/index.html`](docs/index.html). To run it offline, download the repository and open that file in a browser. The [monthly metrics CSV](docs/monthly-metrics.csv) is ready to inspect in a spreadsheet.
+To explore the interactive dashboard, [download the ZIP](https://github.com/giljohnny/bankingdata/archive/refs/heads/main.zip), extract it and open `docs/index.html` in a browser. The [monthly metrics CSV](docs/monthly-metrics.csv) is ready to inspect in a spreadsheet.
 
 Use **View Singapore in November** in the dashboard to open the incident. Singapore’s on-time rate fell from **96.5% in October to 81.5% in November**, below the 95% target. The November Singapore file also contained **1,692 duplicate IDs**, up from **176** in October. This would warrant separate investigations into delayed settlement and possible file replay. The synthetic incident does not establish a causal link between the two measures.
+
+![Dashboard preview with settlement trends, quarantine reasons and a market breakdown](docs/dashboard-preview.png)
 
 ## Portfolio evidence
 
